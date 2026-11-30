@@ -1,8 +1,10 @@
 # teenyvoice
 
-A **488,178-byte HTML file** that reads English aloud. The file holds the pronunciation dictionary, a small neural network, and a synthesizer that turns pulses and noise into speech. You can disconnect from the internet, give it a sentence you just made up, and hear what half a megabyte sounds like.
+A **488,471-byte HTML file** that reads English aloud. The file holds the pronunciation dictionary, a small neural network, and a synthesizer that turns pulses and noise into speech. You can disconnect from the internet, give it a sentence you just made up, and hear what half a megabyte sounds like.
 
-Download this repository with **Code → Download ZIP**, unzip it, and open **index.html** in Chrome or Edge. Type a sentence and press **Speak** to hear it and watch its waveform. **Download WAV** saves the last reading as 24 kHz mono audio. Press **Stop** mid-sentence to save just the part you heard. Synthesis runs on your CPU. [Player file](index.html)
+[Open the live demo](https://bantam-admin.github.io/teenyvoice/). The opening reading starts automatically when your browser allows audio. If it waits, press **Speak**.
+
+To use it offline, download this repository with **Code → Download ZIP**, unzip it, and open **index.html** in Chrome or Edge. Type a sentence and press **Speak** to hear it and watch its waveform. **Download WAV** saves the last reading as 24 kHz mono audio. Press **Stop** mid-sentence to save just the part you heard. Synthesis runs on your CPU. [Player file](index.html)
 
 “The silver key was tucked inside a yellow teapot.” Hear that sentence straight from the bundled player. [Play the sample](audio/teapot.wav)
 
@@ -28,8 +30,8 @@ The page stores the four byte positions of its floating-point weights in separat
 | Packed voice, pronunciation data and WebAssembly synthesizer | 455,513 |
 | Compressed JavaScript engine, as embedded | 10,680 |
 | Embedded third-party notices | 4,665 |
-| Interface, worker, loader and HTML markup | 17,320 |
-| **Total** | **488,178** |
+| Interface, worker, loader and HTML markup | 17,613 |
+| **Total** | **488,471** |
 
 ## How close did it get?
 
