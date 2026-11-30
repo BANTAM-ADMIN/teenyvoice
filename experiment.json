@@ -1,5 +1,9 @@
 {
   "release": {
+    "bytes": 488178,
+    "sha256": "0836ca1e964a02983427cbc61857f001cfb930f264f240e9a2463b1db6a26642"
+  },
+  "evaluated_player": {
     "bytes": 498217,
     "sha256": "544297c38371ae0478047e9bea243a8cee74789daf886722190f208c2c4e96e6"
   },

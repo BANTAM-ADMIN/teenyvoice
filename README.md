@@ -1,8 +1,8 @@
-# Teeny Paradee
+# teenyvoice
 
-A **498,217-byte HTML file** that reads English aloud. The file holds the pronunciation dictionary, a small neural network, and a synthesizer that turns pulses and noise into speech. You can disconnect from the internet, give it a sentence you just made up, and hear what half a megabyte sounds like.
+A **488,178-byte HTML file** that reads English aloud. The file holds the pronunciation dictionary, a small neural network, and a synthesizer that turns pulses and noise into speech. You can disconnect from the internet, give it a sentence you just made up, and hear what half a megabyte sounds like.
 
-Download this repository with **Code → Download ZIP**, unzip it, and open **index.html** in Chrome or Edge. Type a sentence and press **Speak**. The browser runs the whole voice on your CPU. [Player file](index.html)
+Download this repository with **Code → Download ZIP**, unzip it, and open **index.html** in Chrome or Edge. Type a sentence and press **Speak** to hear it and watch its waveform. **Download WAV** saves the last reading as 24 kHz mono audio. Press **Stop** mid-sentence to save just the part you heard. Synthesis runs on your CPU. [Player file](index.html)
 
 “The silver key was tucked inside a yellow teapot.” Hear that sentence straight from the bundled player. [Play the sample](audio/teapot.wav)
 
@@ -21,13 +21,15 @@ The player first turns words into phonemes. A network looks at the neighboring s
 
 The final training run used one million distinct readings from PersonaChat dialogue and WikiText-103 prose. Paradee v2f supplied the reference. A small network learned to correct harmonic strengths across 80 frequency bands. The finished player averages four checkpoints from that run and applies an equalizer fitted to the sound the compact player actually produced.
 
+The page stores the four byte positions of its floating-point weights in separate groups so gzip can compress them more tightly. At load time it restores the original weights byte for byte.
+
 | Inside the HTML, on disk | Bytes |
 | --- | ---: |
-| Packed voice, pronunciation data and WebAssembly synthesizer | 469,069 |
-| Compressed JavaScript engine, as embedded | 14,544 |
-| Embedded third-party notices | 6,516 |
-| Interface, worker, loader and HTML markup | 8,088 |
-| **Total** | **498,217** |
+| Packed voice, pronunciation data and WebAssembly synthesizer | 455,513 |
+| Compressed JavaScript engine, as embedded | 10,680 |
+| Embedded third-party notices | 4,665 |
+| Interface, worker, loader and HTML markup | 17,320 |
+| **Total** | **488,178** |
 
 ## How close did it get?
 
@@ -45,4 +47,4 @@ node render.mjs "The silver key was tucked inside a yellow teapot." my-sample.wa
 
 Sahil Mahendrakar distilled Paradee from hexgrad’s Kokoro-82M. This experiment learned from the Paradee v2f voice and uses signal-processing routines from its WebAssembly engine. [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) · [Paradee](https://github.com/sahilmahendrakar/paradee) · [MesmerTools v2f engine and voice](https://mesmer.tools/free-tools/tts-generator)
 
-English pronunciation uses dictionary entries from Misaki 0.9.4 and a pruned version of Flite’s CMU letter-to-sound graph. The player also carries these notices under **Licenses**. [Misaki](https://github.com/hexgrad/misaki) · [Flite](https://github.com/festvox/flite) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
+English pronunciation uses dictionary entries from Misaki 0.9.4 and a pruned version of Flite’s CMU letter-to-sound graph. The player also carries these notices under **Credits & licenses**. [Misaki](https://github.com/hexgrad/misaki) · [Flite](https://github.com/festvox/flite) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
