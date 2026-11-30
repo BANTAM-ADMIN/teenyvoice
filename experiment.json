@@ -1,0 +1,128 @@
+{
+  "release": {
+    "bytes": 498217,
+    "sha256": "544297c38371ae0478047e9bea243a8cee74789daf886722190f208c2c4e96e6"
+  },
+  "baseline": {
+    "bytes": 489255,
+    "sha256": "9fb5809732636ab4bdcfb3261cca7cc68ec5bc210551370dd1083d6867089477"
+  },
+  "independent_summary": {
+    "count": 256,
+    "words": 2495,
+    "previous": {
+      "word_edits": 211,
+      "speaker_cosine": 0.9281344034243375,
+      "spectral_db": 2.7059452030807734,
+      "median_pitch_error_cents": 75.94418340646496,
+      "mean_periodicity_error": 0.050553100249089766,
+      "voiced_frame_recall": 0.9366587552189634
+    },
+    "candidate": {
+      "word_edits": 210,
+      "speaker_cosine": 0.9346691749524325,
+      "spectral_db": 2.6881604911759496,
+      "median_pitch_error_cents": 76.07182626263324,
+      "mean_periodicity_error": 0.05251827041502111,
+      "voiced_frame_recall": 0.93141463167557
+    },
+    "original": {
+      "word_edits": 109
+    },
+    "speaker_cosine_change": {
+      "mean": 0.006534771528095007,
+      "improved": 223,
+      "pairs": 256,
+      "paired_bootstrap_95": [
+        0.005797464458737522,
+        0.007276126660872251
+      ]
+    },
+    "spectral_db_change": {
+      "mean": -0.01778471190482378,
+      "improved": 194,
+      "pairs": 256,
+      "paired_bootstrap_95": [
+        -0.02145752179203555,
+        -0.014155683701392262
+      ]
+    }
+  },
+  "corpus_verification": {
+    "sha256": "c7013f2a622f7cc43158c76516803492921d4a125a1603b309452907081719fc",
+    "prefix_count": 249739,
+    "tail_count": 750261,
+    "unique_training_sequences": 1000000,
+    "independent_test_overlaps": 0,
+    "previous_development_and_test_overlaps": 0,
+    "independent_overlaps_prior_training_pool": 0,
+    "independent_overlaps_480_waveform_calibration_pairs": 0,
+    "natural_source_splits": "train for fitting, validation for 256-prompt confirmation"
+  },
+  "asr_model": "Moonshine Tiny streaming, local WebAssembly build, unprompted; lowercase word tokens with apostrophes retained",
+  "listening": {
+    "bytes": 975644,
+    "sha256": "9b13f74096c3364c8687e91d6f149ad2932ef7ae935dfaa3f03cdd7e6dd35dfc",
+    "positions": [
+      {
+        "text": "The copper spoon slipped into the bowl of cherries.",
+        "takes": {
+          "ref": {
+            "start_s": 0.0,
+            "duration_s": 3.15,
+            "source_lufs": -27.39576986528978
+          },
+          "old": {
+            "start_s": 3.6,
+            "duration_s": 3.0,
+            "source_lufs": -27.34769084278761
+          },
+          "new": {
+            "start_s": 7.05,
+            "duration_s": 3.0,
+            "source_lufs": -27.338807346225135
+          }
+        }
+      },
+      {
+        "text": "The brass bell rang above the narrow doorway.",
+        "takes": {
+          "ref": {
+            "start_s": 10.85,
+            "duration_s": 2.875,
+            "source_lufs": -26.590116987547933
+          },
+          "old": {
+            "start_s": 14.175,
+            "duration_s": 2.85,
+            "source_lufs": -26.53628165960332
+          },
+          "new": {
+            "start_s": 17.475,
+            "duration_s": 2.85,
+            "source_lufs": -25.29645585350921
+          }
+        }
+      }
+    ],
+    "output_lufs": -23.0,
+    "rate": 24000
+  },
+  "training": {
+    "sentences": 1000000,
+    "training_frames_sampled": 48000000,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "loop_seconds": 762.5365578409983,
+    "benchmark_scope": "Phoneme IDs to original, baseline and corrected 24 kHz waveforms, online spectral comparison and synchronous parameter updates. Offline corpus encoding, standalone validation and final equalizer fitting are separate. Other bounded calibration/validation work briefly shared the device.",
+    "checkpoints": [
+      250048,
+      500032,
+      750016,
+      1000000
+    ],
+    "sources": {
+      "dialogue": "PersonaChat truecased full train, bavard/personachat_truecased revision be2fcc045e5f4a9a645527ffbf5ea627218f7c5e",
+      "prose": "WikiText-103 raw v1 train, wikitext revision b08601e04326c79dfdd32d625aee71d232d685c3"
+    }
+  }
+}

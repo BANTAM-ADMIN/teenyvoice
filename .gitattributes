@@ -1,0 +1,3 @@
+# The HTML carries single-byte packed data. Preserve every byte on checkout.
+/index.html binary
+*.wav binary
